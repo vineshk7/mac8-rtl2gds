@@ -1,0 +1,24 @@
+VCD info: dumpfile dump.vcd opened for output.
+--- a) Reset operation ---
+    4 checks, 0 errors
+--- b) Accumulation, enable = 1 ---
+    4 checks, 0 errors
+--- c) Hold, enable = 0 ---
+    3 checks, 0 errors
+--- d) Different A and B combinations ---
+    6 checks, 0 errors
+--- e) Boundary cases (0 and 255) ---
+    7 checks, 0 errors
+--- f) One-cycle latency ---
+    4 checks, 0 errors
+--- g) Operand isolation: A and B toggle with enable = 0 ---
+    23 checks, 0 errors
+--- h) Reset drops the pending product ---
+    7 checks, 0 errors
+--- i) 2000 random test cases ---
+    2001 checks, 0 errors
+=========================================
+Total checks: 2059   Total errors: 0
+RESULT: PASS
+=========================================
+tb/mac8_tb.v:146: $finish called at 8239000 (1ps)
