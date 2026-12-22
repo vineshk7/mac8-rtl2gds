@@ -1,0 +1,18 @@
+VCD info: dumpfile dump.vcd opened for output.
+--- a) Reset operation ---
+    4 checks, 0 errors
+--- b) Accumulation, enable = 1 ---
+    4 checks, 0 errors
+--- c) Hold, enable = 0 ---
+    3 checks, 0 errors
+--- d) Different A and B combinations ---
+    6 checks, 0 errors
+--- e) Boundary cases (0 and 255) ---
+    7 checks, 0 errors
+--- f) 2000 random test cases ---
+    2001 checks, 0 errors
+=========================================
+Total checks: 2025   Total errors: 0
+RESULT: PASS
+=========================================
+tb/mac8_tb.v:116: $finish called at 8103000 (1ps)
