@@ -1,14 +1,14 @@
 `timescale 1ns/1ps
-
 module mac8_tb;
     reg         clk = 0;
     reg         reset = 0, enable = 0;
     reg  [7:0]  A = 0, B = 0;
     wire [19:0] Y;
 
-    reg  [19:0] exp;                       
-    reg  [19:0] exp_prev;                  
-    reg  [19:0] exp_y;                     
+    reg  [15:0] m1, m2;                    
+    reg         mv1, mv2;                  
+    reg  [19:0] macc;                     
+
     integer     errors = 0, tests = 0;
     integer     sec_tests, sec_errors;
     integer     i, seed = 1;
@@ -24,16 +24,20 @@ module mac8_tb;
             @(negedge clk);
             reset = r; enable = e; A = a; B = b;
             @(posedge clk);
-            exp_prev = exp;
-            if (r)      exp = 20'd0;
-            else if (e) exp = exp + a * b;
-            exp_y = r ? 20'd0 : exp_prev;  
+            // update the model in the same order the hardware registers update
+            if (r) begin
+                macc = 20'd0; mv1 = 1'b0; mv2 = 1'b0;
+            end else begin
+                if (mv2) macc = macc + m2;
+                m2  = m1;      mv2 = mv1;
+                m1  = a * b;   mv1 = e;
+            end
             #1;
             tests = tests + 1; sec_tests = sec_tests + 1;
-            if (Y !== exp_y) begin
+            if (Y !== macc) begin
                 errors = errors + 1; sec_errors = sec_errors + 1;
                 $display("FAIL t=%0t rst=%b en=%b A=%0d B=%0d : Y=%0d expected=%0d",
-                         $time, r, e, a, b, Y, exp_y);
+                         $time, r, e, a, b, Y, macc);
             end
         end
     endtask
@@ -54,7 +58,7 @@ module mac8_tb;
     initial begin
         $dumpfile("dump.vcd");
         $dumpvars(0, mac8_tb);
-        exp = 0; exp_prev = 0;
+        macc = 0; m1 = 0; m2 = 0; mv1 = 0; mv2 = 0;
 
         start_section("a) Reset operation");
         step(1, 0, 8'd0,  8'd0);

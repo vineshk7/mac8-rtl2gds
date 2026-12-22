@@ -1,0 +1,77 @@
+Run folder: /home/vinesh/mac_assignment/v2/config/runs/v2_synth
+Clock period used for f_max: 4 ns
+
+=== 1. CELL COUNTS ===
+Total cells:         490
+Sequential cells:    62
+Combinational cells: 428
+XOR/XNOR cells:      52
+
+=== 2. AREA (um^2) ===
+Total area:          5350.131200
+Sequential area:     1318.764800
+Combinational area:  4031.4
+
+=== 3. SETUP SLACK AND MAX FREQUENCY (Tmin = period - worst slack) ===
+nom_ff_n40C_1v95   worst slack=   1.790 ns  Tmin=  2.210 ns  fmax=  452.5 MHz
+nom_ss_100C_1v60   worst slack=  -3.225 ns  Tmin=  7.225 ns  fmax=  138.4 MHz
+nom_tt_025C_1v80   worst slack=   0.521 ns  Tmin=  3.479 ns  fmax=  287.5 MHz
+
+Summary table rows (columns: corner | hold worst | hold reg-reg paths | hold TNS |
+ hold violations | of which reg-reg | setup worst | setup reg-reg worst | setup TNS |
+ setup violations | of which reg-reg | max cap violations | max slew violations):
+Overall -0.1617 -0.0245 -1.5044 36 4 -3.2251 -2.3850 -55.7987 36 19 0 34
+nom_tt_025C_1v80 -0.1157 0.0972 -0.2336 6 0 0.5214 0.5520 0.0000 0 0 0 0
+nom_ss_100C_1v60 0.0471 0.4318 0.0000 0 0 -3.2251 -2.3850 -55.7987 36 19 0 34
+nom_ff_n40C_1v95 -0.1617 -0.0245 -1.5044 30 4 1.7899 1.8829 0.0000 0 0 0 0
+
+=== 4. WORST SETUP PATH IN EACH CORNER ===
+-- nom_ff_n40C_1v95
+Startpoint: B[5] (input port clocked by clk)
+Endpoint: _879_ (rising edge-triggered flip-flop clocked by clk)
+                                              1.789857   slack (MET)
+-- nom_ss_100C_1v60
+Startpoint: B[5] (input port clocked by clk)
+Endpoint: _879_ (rising edge-triggered flip-flop clocked by clk)
+                                             -3.225084   slack (VIOLATED)
+-- nom_tt_025C_1v80
+Startpoint: B[5] (input port clocked by clk)
+Endpoint: _879_ (rising edge-triggered flip-flop clocked by clk)
+                                              0.521394   slack (MET)
+
+=== 5. CRITICAL PATH DETAILS (tt) ===
+Startpoint: B[5] (input port clocked by clk)
+Endpoint: _879_ (rising edge-triggered flip-flop clocked by clk)
+                                              3.142848   data arrival time
+                                 -0.250000    3.750000   clock uncertainty
+                                 -0.085758    3.664242   library setup time
+                                              3.664242   data required time
+                                             -3.142848   data arrival time
+                                              0.521394   slack (MET)
+Logic levels (gates between the start and end): 10
+Clock-to-Q of the launching flop (ns): n/a (path starts at an input port)
+5 slowest cells on the path (delay ns, pin, cell):
+0.510141 _572_/X (sky130_fd_sc_hd__or3_2)
+0.509538 _592_/X (sky130_fd_sc_hd__or3_2)
+0.498823 _633_/X (sky130_fd_sc_hd__or3b_2)
+0.420678 _635_/X (sky130_fd_sc_hd__a311o_2)
+0.278353 _638_/X (sky130_fd_sc_hd__a31o_2)
+
+=== 6. POWER (tt, mW; leakage in nW) ===
+Sequential     internal=0.7806  switching=0.1062  leakage=0.53 nW  total=0.8868 mW
+Combinational  internal=0.6208  switching=0.4056  leakage=1.59 nW  total=1.0265 mW
+Clock          internal=0.0000  switching=0.0000  leakage=0.00 nW  total=0.0000 mW
+Macro          internal=0.0000  switching=0.0000  leakage=0.00 nW  total=0.0000 mW
+Pad            internal=0.0000  switching=0.0000  leakage=0.00 nW  total=0.0000 mW
+Total          internal=1.4015  switching=0.5118  leakage=2.11 nW  total=1.9132 mW
+
+=== 7. HOLD SLACK (pre-CTS, for reference) ===
+nom_ff_n40C_1v95 worst hold slack: -0.16166421436897307
+nom_ss_100C_1v60 worst hold slack: 0.047147509453271765
+nom_tt_025C_1v80 worst hold slack: -0.11567730434289283
+
+=== 8. CLOCK AND SDC SETTINGS ===
+                      0.150000    0.000000    0.000000   clock clk (rise edge)
+                      0.150000    4.000000    4.000000   clock clk (rise edge)
+                                 -0.250000    3.750000   clock uncertainty
+-- /home/vinesh/mac_assignment/v2/config/runs/v2_synth/06-yosys-synthesis/synthesis.abc.sdc
