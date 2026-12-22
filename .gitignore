@@ -1,0 +1,10 @@
+**/runs/
+*.odb
+*.spef
+*.sdf
+*.vcd
+*.zip
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc

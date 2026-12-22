@@ -1,0 +1,19 @@
+VCD info: dumpfile dump_baseline.vcd opened for output.
+--- a) Reset operation --- [Start: 0 ns]
+    4 checks, 0 errors | Time Range: 0 ns to 19 ns (Duration: 19 ns)
+--- b) Accumulation, enable = 1 --- [Start: 19 ns]
+    4 checks, 0 errors | Time Range: 19 ns to 35 ns (Duration: 16 ns)
+--- c) Hold, enable = 0 --- [Start: 35 ns]
+    3 checks, 0 errors | Time Range: 35 ns to 47 ns (Duration: 12 ns)
+--- ) Different A and B combinations --- [Start: 47 ns]
+    6 checks, 0 errors | Time Range: 47 ns to 71 ns (Duration: 24 ns)
+--- e) Boundary cases (0 and 255) --- [Start: 71 ns]
+    7 checks, 0 errors | Time Range: 71 ns to 99 ns (Duration: 28 ns)
+--- f) 2000 random test cases --- [Start: 99 ns]
+    2001 checks, 0 errors | Time Range: 99 ns to 8103 ns (Duration: 8004 ns)
+=========================================
+Total simulation time: 0 ns to 8103 ns
+Total checks: 2025   Total errors: 0
+RESULT: PASS
+=========================================
+tb/mac8_tb.v:122: $finish called at 8103000 (1ps)

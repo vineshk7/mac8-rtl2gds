@@ -1,0 +1,48 @@
+===== 1. CELL COUNTS =====
+Total cells:         445
+Sequential cells:    20
+Combinational cells: 425
+
+===== 2. AREA (um^2) =====
+Total area:          4555.619200
+Sequential area:     425.408000
+Combinational area:  4130.2
+
+===== 3. MAX FREQUENCY (period = 4 ns - worst slack) =====
+tt_025C_1v80   slack=  -1.443 ns  min period=  5.443 ns  fmax=  183.7 MHz
+ss_100C_1v60   slack=  -6.858 ns  min period= 10.858 ns  fmax=   92.1 MHz
+ff_n40C_1v95   slack=   0.527 ns  min period=  3.473 ns  fmax=  287.9 MHz
+
+===== 4. CRITICAL PATH (tt, setup) =====
+Startpoint: _855_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _869_ (rising edge-triggered flip-flop clocked by clk)
+                                              5.148310   data arrival time
+                                 -0.250000    3.750000   clock uncertainty
+                                 -0.044781    3.705219   library setup time
+                                             -1.443091   slack (VIOLATED)
+Logic levels (gates between flops): 17
+Clock-to-Q of launching flop:
+     4    0.040286    0.100892    0.416465    0.416465 v _855_/Q (sky130_fd_sc_hd__dfxtp_2)
+5 slowest cells on the path (delay ns, pin, cell):
+0.625271 _512_/X (sky130_fd_sc_hd__or4bb_2)
+0.459505 _561_/X (sky130_fd_sc_hd__or3_2)
+0.415191 _836_/X (sky130_fd_sc_hd__o311a_2)
+0.336386 _515_/X (sky130_fd_sc_hd__a211o_2)
+0.291342 _842_/X (sky130_fd_sc_hd__o211a_2)
+
+===== 5. POWER (tt) =====
+Sequential     internal=0.2684  switching=0.1718  leakage=0.000000  total=0.4402 mW
+Combinational  internal=1.4150  switching=1.0869  leakage=0.000002  total=2.5019 mW
+Clock          internal=0.0000  switching=0.0000  leakage=0.000000  total=0.0000 mW
+Total          internal=1.6834  switching=1.2587  leakage=0.000002  total=2.9421 mW
+
+===== 6. HOLD (for reference, pre-CTS) =====
+tt_025C_1v80 worst hold slack: -0.05234463011198043
+ss_100C_1v60 worst hold slack: 0.1471057761685958
+ff_n40C_1v95 worst hold slack: -0.1309504208800094
+
+===== 7. CLOCK / SDC =====
+                                 -0.250000    3.750000   clock uncertainty
+                      0.150000    0.000000    0.000000   clock clk (rise edge)
+                      0.150000    4.000000    4.000000   clock clk (rise edge)
+./constraints/constraints.sdc
